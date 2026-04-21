@@ -888,6 +888,7 @@ WORKSPACE is the workspace we received notification from."
                   :after-open-fn (lambda ()
                                    (add-hook 'lsp-on-idle-hook #'lsp-metals--did-focus nil t))
                   :completion-in-comments? t
+                  :activation-fn (lsp-activate-on "metals")
                   :download-server-fn #'lsp-metals--download-server))
 
 (defmacro lsp-metals--create-bool-toggle (name config var)
